@@ -10,13 +10,11 @@ const allowedOrigins = (process.env.CLIENT_URL ?? "")
   .filter(Boolean);
 
 app.disable("x-powered-by");
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      callback(null, !origin || allowedOrigins.includes(origin));
-    },
-  }),
-);
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
 app.use(express.json({ limit: "10kb" }));
 
 app.get("/api/health", (_request, response) => {
